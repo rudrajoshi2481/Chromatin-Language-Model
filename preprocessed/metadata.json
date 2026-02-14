@@ -1,0 +1,24 @@
+{
+  "cell_lines": [
+    "K562"
+  ],
+  "cell_line_to_id": {
+    "K562": 0
+  },
+  "chroms": [
+    "chr22",
+    "chr21"
+  ],
+  "resolution": 25000,
+  "window_size": 64,
+  "stride": 32,
+  "kmer_size": 6,
+  "seq_per_bin": 256,
+  "downsample_ratio": 16,
+  "total_windows": 77,
+  "files": {
+    "K562_chr22": "./preprocessed/K562_chr22.npz",
+    "K562_chr21": "./preprocessed/K562_chr21.npz"
+  },
+  "num_cell_lines": 1
+}

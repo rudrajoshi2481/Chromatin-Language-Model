@@ -1,0 +1,130 @@
+================================================================================
+Hi-C Foundation Model — Architecture Summary
+================================================================================
+
+Total parameters:        2,450,285
+Trainable parameters:    2,450,285
+Model memory:         9.80 MB
+Window size:          64 bins (1600kb x 64)
+Resolution:           25kb
+d_model:              128
+Encoder layers:       4
+Decoder layers:       2
+Attention heads:      8
+Latent dim:           64
+Wavelet scales:       3
+use_wavelet_seq:      True
+use_refine_head:      True
+
+Module Breakdown
+------------------------------------------------------------
+Module                                         Params
+------------------------------------------------------------
+value_embed                                    29,529
+pos_embed                                       8,192
+cell_embed                                        128
+cell_proj                                       4,224
+rda_source_proj                                   256
+rda_target_proj                                   256
+seq_encoder                                   298,816
+gene_encoder                                    4,384
+wavelet                                           108
+wavelet_proj                                    1,664
+fusion                                         82,304
+encoder                                       793,088
+decoder                                       529,152
+norm                                              256
+latent                                         24,832
+contact_head                                   33,025
+refine_head                                     2,625
+enhance_head                                   70,721
+classify_head                                   4,420
+seq2contact_decoder                           529,152
+seq2contact_head                               33,025
+------------------------------------------------------------
+TOTAL                                       2,450,285
+
+================================================================================
+Data Flow (B=batch, W=64 bins, d=128)
+================================================================================
+
+INPUTS
+══════
+  DNA sequence tokens     seq_tokens      (B, 64, 256)    int32   6-mer token IDs
+  Contact matrix          masked_contact  (B, 64, 64)     float   Hi-C values (masked)
+  Gene annotations        gene_features   (B, 64, 4)      float   [count, density, len, strand]
+  Cell type ID            cell_line_id    (B,)             long    0-3
+  Distance matrix         distance        (B, 64, 64)     float   genomic distances
+  Low-res contact         low_res_contact (B, 64, 64)     float   downsampled Hi-C
+
+MODALITY ENCODERS                                    Input Shape → Output Shape
+═══════════════════
+  Contact values    ScFoundationValueEmbedding       (B, 64, 64)  → (B, 64, 128)
+  + Position        Embedding(64, 128)               added to contact_emb
+  Cell type         Embedding(4, 32) → Linear(128)   (B,)         → (B, 64, 128)  broadcast
+  DNA sequence      WaveletSequenceEncoder           (B, 64, 256) → (B, 64, 128)
+    └─ Embedding(4097, 64)                           (B*64, 256)  → (B*64, 256, 64)
+    └─ Multi-scale Conv1d (k=7,15,29) + gating      (B*64, 64, 256) → 3x (B*64, 64, 256)
+    └─ Fusion Conv1d(192→64) + Pool + Linear(128)    (B*64, 192, 256) → (B*64, 128)
+  Gene features     MLP: Linear(4→32) → Linear(128)  (B, 64, 4)   → (B, 64, 128)
+  Wavelet features  MultiScaleWavelet (3 levels)     (B, 1, 64, 64) → per-bin (B, 64, 12)
+    └─ wavelet_proj Linear(12→128)                   (B, 64, 12)  → (B, 64, 128)
+
+FUSION
+══════
+  Concat 5 streams                                   (B, 64, 128*5) = (B, 64, 640)
+  Linear(640→128) → GELU → LayerNorm                (B, 64, 640) → (B, 64, 128)
+
+TRANSFORMER BACKBONE
+════════════════════
+  RDA tokens (2 prepended)                           (B, 66, 128)
+  Encoder (4 layers, visible bins only)              (B, ~45+2, 128) → (B, ~45+2, 128)
+  Strip RDA tokens                                   (B, ~45, 128)
+  Decoder (2 layers, cross-attention)                (B, 64, 128) queries + (B, ~45, 128) memory
+  LayerNorm                                          (B, 64, 128) → (B, 64, 128)
+
+LATENT BOTTLENECK (VAE)
+═══════════════════════
+  Pool bins: mean(dim=1)                             (B, 64, 128) → (B, 128)
+  μ  = Linear(128→64)                               (B, 128) → (B, 64)
+  σ² = Linear(128→64)                               (B, 128) → (B, 64)
+  z  = μ + ε·σ (reparameterize)                     (B, 64)
+  h  = Linear(64→128)                               (B, 64)  → (B, 128)
+
+TASK HEADS                                           Input → Output
+══════════
+  1. Contact Reconstruction (MLM)
+     Pairwise MLP on dec_out                         (B, 64, 128) → (B, 64, 64, 256) → (B, 64, 64)
+     + ContactRefineHead (3x Conv2d)                 (B, 1, 64, 64) → (B, 1, 64, 64) → (B, 64, 64)
+
+  2. Enhancement (wavelet reconstruct)
+     MultiScaleWaveletReconstruct                    low_res (B, 1, 64, 64) → (B, 1, 64, 64) → (B, 64, 64)
+
+  3. Cell-type Classification
+     MLP: Linear(64→64) → Linear(64→4)              z (B, 64) → (B, 4) logits
+
+  4. Seq → Contact (cross-attention)
+     TransformerDecoder (2 layers)                   queries (B, 64, 128) + seq_emb (B, 64, 128)
+     Pairwise MLP                                    (B, 64, 128) → (B, 64, 64)
+
+  5. Latent Clustering
+     z directly                                      (B, 64) → t-SNE → (B, 2) for visualization
+
+OUTPUTS (dict)
+══════════════
+  pred_contact   (B, 64, 64)   reconstructed contact matrix
+  enhanced       (B, 64, 64)   enhanced contact matrix
+  cell_logits    (B, 4)        cell-type classification logits
+  seq2contact    (B, 64, 64)   DNA-only contact prediction
+  z              (B, 64)       latent embedding
+  mu             (B, 64)       VAE mean
+  logvar         (B, 64)       VAE log-variance
+
+LOSS FUNCTIONS (weighted multi-task)
+════════════════════════════════════
+  MLM loss:       MSE(pred_contact, target) on masked bins only     weight = 3.0
+  Enhance loss:   MSE(enhanced, target)                             weight = 0.5
+  Classify loss:  CrossEntropy(cell_logits, cell_id)                weight = 0.1
+  Seq2Contact:    MSE(seq2contact, target)                          weight = 1.0
+  Latent KL:      -0.5 * mean(1 + logvar - μ² - exp(logvar))       weight = 0.05
+  Total = Σ(weight_i × loss_i)

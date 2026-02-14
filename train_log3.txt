@@ -1,0 +1,112 @@
+Experiment: ./experiments/foundation_1770743248
+Device: cpu
+
+--- Data ---
+  Loaded 84787 gene annotations from ./data/hg38_genes.gtf
+Building training set:
+  chr22 @ 25kb ... compact=1248 bins, 4 cell lines, seq=yes, genes=yes
+  chr21 @ 25kb ... compact=1300 bins, 4 cell lines, seq=yes, genes=yes
+  Total: 308 windows, 4 cell lines, seq=True, genes=True
+Building validation set:
+  chr22 @ 25kb ... compact=1248 bins, 4 cell lines, seq=yes, genes=yes
+  Total: 152 windows, 4 cell lines, seq=True, genes=True
+Train: 38 batches, Val: 19 batches
+/opt/conda/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+
+Model: 1,931,243 parameters
+
+--- Training 300 epochs ---
+
+[  1/300] lr=2.0e-05 mlm=0.0906 enh=0.1115 s2c=0.1161 r=0.062 s2c_r=-0.013 acc=0.29
+[  5/300] lr=1.0e-04 mlm=0.0665 enh=0.0573 s2c=0.1086 r=0.259 s2c_r=0.035 acc=1.00
+[ 10/300] lr=2.0e-04 mlm=0.0607 enh=0.0163 s2c=0.0703 r=0.369 s2c_r=0.187 acc=1.00
+[ 15/300] lr=3.0e-04 mlm=0.0432 enh=0.0135 s2c=0.0679 r=0.633 s2c_r=0.253 acc=0.99
+[ 20/300] lr=3.0e-04 mlm=0.0252 enh=0.0114 s2c=0.0658 r=0.803 s2c_r=0.295 acc=1.00
+[ 25/300] lr=3.0e-04 mlm=0.0229 enh=0.0097 s2c=0.0653 r=0.823 s2c_r=0.308 acc=1.00 | v_mlm=0.0216 v_r=0.828 v_acc=1.00 v_s2c=0.311
+[ 30/300] lr=3.0e-04 mlm=0.0217 enh=0.0088 s2c=0.0646 r=0.831 s2c_r=0.309 acc=1.00 | v_mlm=0.0216 v_r=0.828 v_acc=1.00 v_s2c=0.311
+[ 35/300] lr=3.0e-04 mlm=0.0213 enh=0.0081 s2c=0.0646 r=0.838 s2c_r=0.322 acc=1.00 | v_mlm=0.0216 v_r=0.828 v_acc=1.00 v_s2c=0.311
+[ 40/300] lr=2.9e-04 mlm=0.0201 enh=0.0075 s2c=0.0642 r=0.844 s2c_r=0.324 acc=1.00 | v_mlm=0.0216 v_r=0.828 v_acc=1.00 v_s2c=0.311
+[ 45/300] lr=2.9e-04 mlm=0.0198 enh=0.0071 s2c=0.0641 r=0.848 s2c_r=0.329 acc=0.99 | v_mlm=0.0216 v_r=0.828 v_acc=1.00 v_s2c=0.311
+[ 50/300] lr=2.9e-04 mlm=0.0197 enh=0.0066 s2c=0.0632 r=0.850 s2c_r=0.343 acc=0.99 | v_mlm=0.0179 v_r=0.855 v_acc=1.00 v_s2c=0.349
+[ 55/300] lr=2.9e-04 mlm=0.0188 enh=0.0062 s2c=0.0625 r=0.856 s2c_r=0.362 acc=1.00 | v_mlm=0.0179 v_r=0.855 v_acc=1.00 v_s2c=0.349
+[ 60/300] lr=2.8e-04 mlm=0.0183 enh=0.0059 s2c=0.0620 r=0.859 s2c_r=0.381 acc=1.00 | v_mlm=0.0179 v_r=0.855 v_acc=1.00 v_s2c=0.349
+[ 65/300] lr=2.8e-04 mlm=0.0183 enh=0.0056 s2c=0.0611 r=0.859 s2c_r=0.379 acc=1.00 | v_mlm=0.0179 v_r=0.855 v_acc=1.00 v_s2c=0.349
+[ 70/300] lr=2.7e-04 mlm=0.0181 enh=0.0054 s2c=0.0604 r=0.861 s2c_r=0.398 acc=1.00 | v_mlm=0.0179 v_r=0.855 v_acc=1.00 v_s2c=0.349
+[ 75/300] lr=2.7e-04 mlm=0.0182 enh=0.0051 s2c=0.0604 r=0.862 s2c_r=0.407 acc=0.99 | v_mlm=0.0164 v_r=0.869 v_acc=1.00 v_s2c=0.411
+[ 80/300] lr=2.6e-04 mlm=0.0179 enh=0.0049 s2c=0.0597 r=0.863 s2c_r=0.410 acc=1.00 | v_mlm=0.0164 v_r=0.869 v_acc=1.00 v_s2c=0.411
+[ 85/300] lr=2.6e-04 mlm=0.0176 enh=0.0046 s2c=0.0594 r=0.867 s2c_r=0.420 acc=1.00 | v_mlm=0.0164 v_r=0.869 v_acc=1.00 v_s2c=0.411
+[ 90/300] lr=2.5e-04 mlm=0.0179 enh=0.0043 s2c=0.0589 r=0.865 s2c_r=0.424 acc=1.00 | v_mlm=0.0164 v_r=0.869 v_acc=1.00 v_s2c=0.411
+[ 95/300] lr=2.5e-04 mlm=0.0172 enh=0.0042 s2c=0.0583 r=0.869 s2c_r=0.433 acc=1.00 | v_mlm=0.0164 v_r=0.869 v_acc=1.00 v_s2c=0.411
+[100/300] lr=2.4e-04 mlm=0.0173 enh=0.0040 s2c=0.0579 r=0.869 s2c_r=0.441 acc=0.98 | v_mlm=0.0156 v_r=0.874 v_acc=1.00 v_s2c=0.452
+[105/300] lr=2.3e-04 mlm=0.0171 enh=0.0039 s2c=0.0574 r=0.869 s2c_r=0.447 acc=0.99 | v_mlm=0.0156 v_r=0.874 v_acc=1.00 v_s2c=0.452
+[110/300] lr=2.2e-04 mlm=0.0171 enh=0.0038 s2c=0.0571 r=0.870 s2c_r=0.454 acc=1.00 | v_mlm=0.0156 v_r=0.874 v_acc=1.00 v_s2c=0.452
+[115/300] lr=2.2e-04 mlm=0.0169 enh=0.0037 s2c=0.0567 r=0.871 s2c_r=0.460 acc=0.99 | v_mlm=0.0156 v_r=0.874 v_acc=1.00 v_s2c=0.452
+[120/300] lr=2.1e-04 mlm=0.0168 enh=0.0036 s2c=0.0562 r=0.872 s2c_r=0.463 acc=1.00 | v_mlm=0.0156 v_r=0.874 v_acc=1.00 v_s2c=0.452
+[125/300] lr=2.0e-04 mlm=0.0165 enh=0.0035 s2c=0.0560 r=0.874 s2c_r=0.472 acc=1.00 | v_mlm=0.0148 v_r=0.879 v_acc=1.00 v_s2c=0.482
+[130/300] lr=1.9e-04 mlm=0.0168 enh=0.0035 s2c=0.0561 r=0.872 s2c_r=0.473 acc=1.00 | v_mlm=0.0148 v_r=0.879 v_acc=1.00 v_s2c=0.482
+[135/300] lr=1.9e-04 mlm=0.0168 enh=0.0034 s2c=0.0562 r=0.871 s2c_r=0.467 acc=1.00 | v_mlm=0.0148 v_r=0.879 v_acc=1.00 v_s2c=0.482
+[140/300] lr=1.8e-04 mlm=0.0163 enh=0.0034 s2c=0.0555 r=0.875 s2c_r=0.473 acc=1.00 | v_mlm=0.0148 v_r=0.879 v_acc=1.00 v_s2c=0.482
+[145/300] lr=1.7e-04 mlm=0.0164 enh=0.0034 s2c=0.0555 r=0.876 s2c_r=0.479 acc=1.00 | v_mlm=0.0148 v_r=0.879 v_acc=1.00 v_s2c=0.482
+[150/300] lr=1.6e-04 mlm=0.0161 enh=0.0033 s2c=0.0554 r=0.877 s2c_r=0.483 acc=1.00 | v_mlm=0.0147 v_r=0.882 v_acc=1.00 v_s2c=0.492
+[155/300] lr=1.5e-04 mlm=0.0163 enh=0.0033 s2c=0.0554 r=0.877 s2c_r=0.483 acc=1.00 | v_mlm=0.0147 v_r=0.882 v_acc=1.00 v_s2c=0.492
+[160/300] lr=1.5e-04 mlm=0.0162 enh=0.0033 s2c=0.0553 r=0.877 s2c_r=0.481 acc=1.00 | v_mlm=0.0147 v_r=0.882 v_acc=1.00 v_s2c=0.492
+[165/300] lr=1.4e-04 mlm=0.0160 enh=0.0033 s2c=0.0551 r=0.877 s2c_r=0.482 acc=1.00 | v_mlm=0.0147 v_r=0.882 v_acc=1.00 v_s2c=0.492
+[170/300] lr=1.3e-04 mlm=0.0161 enh=0.0033 s2c=0.0551 r=0.877 s2c_r=0.481 acc=1.00 | v_mlm=0.0147 v_r=0.882 v_acc=1.00 v_s2c=0.492
+[175/300] lr=1.2e-04 mlm=0.0159 enh=0.0033 s2c=0.0550 r=0.879 s2c_r=0.489 acc=1.00 | v_mlm=0.0144 v_r=0.885 v_acc=1.00 v_s2c=0.498
+[180/300] lr=1.1e-04 mlm=0.0158 enh=0.0032 s2c=0.0550 r=0.880 s2c_r=0.489 acc=0.99 | v_mlm=0.0144 v_r=0.885 v_acc=1.00 v_s2c=0.498
+[185/300] lr=1.1e-04 mlm=0.0158 enh=0.0032 s2c=0.0549 r=0.880 s2c_r=0.487 acc=1.00 | v_mlm=0.0144 v_r=0.885 v_acc=1.00 v_s2c=0.498
+[190/300] lr=9.7e-05 mlm=0.0158 enh=0.0032 s2c=0.0549 r=0.879 s2c_r=0.485 acc=1.00 | v_mlm=0.0144 v_r=0.885 v_acc=1.00 v_s2c=0.498
+[195/300] lr=9.0e-05 mlm=0.0157 enh=0.0032 s2c=0.0547 r=0.880 s2c_r=0.489 acc=0.99 | v_mlm=0.0144 v_r=0.885 v_acc=1.00 v_s2c=0.498
+[200/300] lr=8.2e-05 mlm=0.0158 enh=0.0032 s2c=0.0547 r=0.881 s2c_r=0.490 acc=0.99 | v_mlm=0.0141 v_r=0.886 v_acc=1.00 v_s2c=0.500
+[205/300] lr=7.5e-05 mlm=0.0157 enh=0.0032 s2c=0.0546 r=0.881 s2c_r=0.485 acc=1.00 | v_mlm=0.0141 v_r=0.886 v_acc=1.00 v_s2c=0.500
+[210/300] lr=6.8e-05 mlm=0.0156 enh=0.0032 s2c=0.0548 r=0.881 s2c_r=0.490 acc=0.99 | v_mlm=0.0141 v_r=0.886 v_acc=1.00 v_s2c=0.500
+[215/300] lr=6.1e-05 mlm=0.0156 enh=0.0032 s2c=0.0545 r=0.881 s2c_r=0.491 acc=1.00 | v_mlm=0.0141 v_r=0.886 v_acc=1.00 v_s2c=0.500
+[220/300] lr=5.5e-05 mlm=0.0155 enh=0.0032 s2c=0.0546 r=0.883 s2c_r=0.495 acc=1.00 | v_mlm=0.0141 v_r=0.886 v_acc=1.00 v_s2c=0.500
+[225/300] lr=4.8e-05 mlm=0.0155 enh=0.0032 s2c=0.0545 r=0.882 s2c_r=0.491 acc=1.00 | v_mlm=0.0140 v_r=0.887 v_acc=1.00 v_s2c=0.502
+[230/300] lr=4.2e-05 mlm=0.0154 enh=0.0032 s2c=0.0545 r=0.883 s2c_r=0.490 acc=1.00 | v_mlm=0.0140 v_r=0.887 v_acc=1.00 v_s2c=0.502
+[235/300] lr=3.7e-05 mlm=0.0154 enh=0.0032 s2c=0.0544 r=0.883 s2c_r=0.492 acc=0.99 | v_mlm=0.0140 v_r=0.887 v_acc=1.00 v_s2c=0.502
+[240/300] lr=3.2e-05 mlm=0.0155 enh=0.0031 s2c=0.0544 r=0.882 s2c_r=0.490 acc=1.00 | v_mlm=0.0140 v_r=0.887 v_acc=1.00 v_s2c=0.502
+[245/300] lr=2.7e-05 mlm=0.0155 enh=0.0031 s2c=0.0545 r=0.882 s2c_r=0.491 acc=0.99 | v_mlm=0.0140 v_r=0.887 v_acc=1.00 v_s2c=0.502
+[250/300] lr=2.2e-05 mlm=0.0154 enh=0.0031 s2c=0.0544 r=0.883 s2c_r=0.494 acc=0.99 | v_mlm=0.0139 v_r=0.888 v_acc=1.00 v_s2c=0.503
+[255/300] lr=1.8e-05 mlm=0.0153 enh=0.0031 s2c=0.0543 r=0.883 s2c_r=0.493 acc=1.00 | v_mlm=0.0139 v_r=0.888 v_acc=1.00 v_s2c=0.503
+[260/300] lr=1.4e-05 mlm=0.0153 enh=0.0031 s2c=0.0543 r=0.883 s2c_r=0.488 acc=1.00 | v_mlm=0.0139 v_r=0.888 v_acc=1.00 v_s2c=0.503
+[265/300] lr=1.1e-05 mlm=0.0153 enh=0.0031 s2c=0.0542 r=0.883 s2c_r=0.492 acc=1.00 | v_mlm=0.0139 v_r=0.888 v_acc=1.00 v_s2c=0.503
+[270/300] lr=8.1e-06 mlm=0.0153 enh=0.0031 s2c=0.0544 r=0.885 s2c_r=0.493 acc=1.00 | v_mlm=0.0139 v_r=0.888 v_acc=1.00 v_s2c=0.503
+[275/300] lr=5.7e-06 mlm=0.0153 enh=0.0031 s2c=0.0543 r=0.883 s2c_r=0.490 acc=1.00 | v_mlm=0.0137 v_r=0.889 v_acc=1.00 v_s2c=0.504
+[280/300] lr=3.6e-06 mlm=0.0154 enh=0.0031 s2c=0.0544 r=0.883 s2c_r=0.496 acc=1.00 | v_mlm=0.0137 v_r=0.889 v_acc=1.00 v_s2c=0.504
+[285/300] lr=2.0e-06 mlm=0.0153 enh=0.0031 s2c=0.0542 r=0.883 s2c_r=0.493 acc=1.00 | v_mlm=0.0137 v_r=0.889 v_acc=1.00 v_s2c=0.504
+[290/300] lr=9.1e-07 mlm=0.0154 enh=0.0031 s2c=0.0544 r=0.883 s2c_r=0.493 acc=0.99 | v_mlm=0.0137 v_r=0.889 v_acc=1.00 v_s2c=0.504
+[295/300] lr=2.3e-07 mlm=0.0153 enh=0.0031 s2c=0.0543 r=0.884 s2c_r=0.491 acc=1.00 | v_mlm=0.0137 v_r=0.889 v_acc=1.00 v_s2c=0.504
+[300/300] lr=0.0e+00 mlm=0.0153 enh=0.0031 s2c=0.0543 r=0.883 s2c_r=0.492 acc=1.00 | v_mlm=0.0137 v_r=0.889 v_acc=1.00 v_s2c=0.504
+
+Done. Best val MLM loss: 0.013735
+Saved to: ./experiments/foundation_1770743248
+Training complete. Starting evaluation...
+/opt/conda/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+Loaded model from ./experiments/foundation_1770743248/best_model.pt
+  Loaded 84787 gene annotations from ./data/hg38_genes.gtf
+Building training set:
+  chr22 @ 25kb ... compact=1248 bins, 4 cell lines, seq=yes, genes=yes
+  chr21 @ 25kb ... compact=1300 bins, 4 cell lines, seq=yes, genes=yes
+  Total: 308 windows, 4 cell lines, seq=True, genes=True
+Building validation set:
+  chr22 @ 25kb ... compact=1248 bins, 4 cell lines, seq=yes, genes=yes
+  Total: 152 windows, 4 cell lines, seq=True, genes=True
+
+--- Enhancement ---
+  Low-res baseline: Pearson=0.9697
+  Enhanced:         Pearson=0.9784
+
+--- MLM Evaluation ---
+  Masked: MSE=0.013780, r=0.8962
+  Full:   MSE=0.013328, r=0.9012
+/opt/conda/lib/python3.12/site-packages/sklearn/manifold/_t_sne.py:1162: FutureWarning: 'n_iter' was renamed to 'max_iter' in version 1.5 and will be removed in 1.7.
+  warnings.warn(
+
+--- Seq→Contact ---
+  Pearson=0.5071, MSE=0.052710
+
+All plots saved to ./experiments/foundation_1770743248/eval
+Evaluation complete.

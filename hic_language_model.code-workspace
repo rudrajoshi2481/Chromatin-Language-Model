@@ -1,0 +1,11 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "../hic-coverage-enhancer"
+		}
+	],
+	"settings": {}
+}

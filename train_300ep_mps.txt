@@ -1,0 +1,210 @@
+=== 300 EPOCH TRAINING: chr22, 4 cell lines, batch=16, MPS ===
+Device: mps
+Experiment: /Users/rudhrajoshi/Desktop/experiments/hic_deeplearnig/tmp/hic_language_model/experiments/foundation_1770815851
+Device: mps
+
+--- Data ---
+  Loaded 84787 gene annotations from /Users/rudhrajoshi/Desktop/experiments/hic_deeplearnig/tmp/hic_language_model/data/hg38_genes.gtf
+Building training set:
+  chr22 @ 25kb ... compact=1248 bins, 4 cell lines, seq=yes, genes=yes
+  Total: 152 windows, 4 cell lines, seq=True, genes=True
+Building validation set:
+  chr22 @ 25kb ... compact=1248 bins, 4 cell lines, seq=yes, genes=yes
+  Total: 152 windows, 4 cell lines, seq=True, genes=True
+Train: 9 batches, Val: 10 batches
+/Users/rudhrajoshi/Desktop/experiments/hic_deeplearnig/tmp/hic_language_model/.venv/lib/python3.9/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+
+Model: 2,450,285 parameters
+
+--- Training 300 epochs ---
+
+/Users/rudhrajoshi/Desktop/experiments/hic_deeplearnig/tmp/hic_language_model/.venv/lib/python3.9/site-packages/torch/utils/data/dataloader.py:684: UserWarning: 'pin_memory' argument is set as true but not supported on MPS now, then device pinned memory won't be used.
+  warnings.warn(warn_msg)
+[  1/300] 8.5s lr=2.0e-05 mlm=0.1975 enh=0.1129 s2c=0.1435 r=-0.019 s2c_r=-0.020 acc=0.24 [8s]
+[  5/300] 2.9s lr=1.0e-04 mlm=0.0731 enh=0.1068 s2c=0.0755 r=0.173 s2c_r=0.061 acc=0.74 [20s]
+[ 10/300] 2.9s lr=2.0e-04 mlm=0.0664 enh=0.0681 s2c=0.0688 r=0.290 s2c_r=0.209 acc=1.00 | v_mlm=0.0628 v_r=0.292 v_acc=1.00 v_s2c=0.390 [38s]
+[ 15/300] 2.9s lr=3.0e-04 mlm=0.0608 enh=0.0195 s2c=0.0416 r=0.352 s2c_r=0.672 acc=1.00 | v_mlm=0.0628 v_r=0.292 v_acc=1.00 v_s2c=0.390 [53s]
+[ 20/300] 2.9s lr=3.0e-04 mlm=0.0585 enh=0.0165 s2c=0.0368 r=0.424 s2c_r=0.707 acc=1.00 | v_mlm=0.0562 v_r=0.417 v_acc=1.00 v_s2c=0.740 [68s]
+[ 25/300] 2.9s lr=3.0e-04 mlm=0.0495 enh=0.0151 s2c=0.0349 r=0.544 s2c_r=0.723 acc=1.00 | v_mlm=0.0562 v_r=0.417 v_acc=1.00 v_s2c=0.740 [83s]
+[ 30/300] 2.9s lr=3.0e-04 mlm=0.0313 enh=0.0143 s2c=0.0340 r=0.741 s2c_r=0.728 acc=1.00 | v_mlm=0.0287 v_r=0.762 v_acc=1.00 v_s2c=0.759 [98s]
+[ 35/300] 2.9s lr=3.0e-04 mlm=0.0257 enh=0.0135 s2c=0.0332 r=0.795 s2c_r=0.731 acc=0.99 | v_mlm=0.0287 v_r=0.762 v_acc=1.00 v_s2c=0.759 [113s]
+[ 40/300] 2.9s lr=2.9e-04 mlm=0.0240 enh=0.0130 s2c=0.0329 r=0.815 s2c_r=0.737 acc=1.00 | v_mlm=0.0232 v_r=0.810 v_acc=1.00 v_s2c=0.763 [128s]
+[ 45/300] 2.9s lr=2.9e-04 mlm=0.0224 enh=0.0124 s2c=0.0326 r=0.826 s2c_r=0.742 acc=0.99 | v_mlm=0.0232 v_r=0.810 v_acc=1.00 v_s2c=0.763 [142s]
+[ 50/300] 2.9s lr=2.9e-04 mlm=0.0214 enh=0.0120 s2c=0.0332 r=0.834 s2c_r=0.738 acc=1.00 | v_mlm=0.0208 v_r=0.831 v_acc=1.00 v_s2c=0.767 [158s]
+[ 55/300] 2.9s lr=2.9e-04 mlm=0.0209 enh=0.0115 s2c=0.0330 r=0.837 s2c_r=0.744 acc=1.00 | v_mlm=0.0208 v_r=0.831 v_acc=1.00 v_s2c=0.767 [173s]
+[ 60/300] 2.9s lr=2.8e-04 mlm=0.0203 enh=0.0112 s2c=0.0331 r=0.841 s2c_r=0.744 acc=1.00 | v_mlm=0.0193 v_r=0.840 v_acc=1.00 v_s2c=0.767 [188s]
+[ 65/300] 2.9s lr=2.8e-04 mlm=0.0202 enh=0.0108 s2c=0.0325 r=0.843 s2c_r=0.748 acc=0.99 | v_mlm=0.0193 v_r=0.840 v_acc=1.00 v_s2c=0.767 [203s]
+[ 70/300] 2.9s lr=2.7e-04 mlm=0.0199 enh=0.0105 s2c=0.0320 r=0.847 s2c_r=0.750 acc=1.00 | v_mlm=0.0191 v_r=0.844 v_acc=1.00 v_s2c=0.770 [218s]
+[ 75/300] 2.9s lr=2.7e-04 mlm=0.0195 enh=0.0101 s2c=0.0314 r=0.850 s2c_r=0.749 acc=1.00 | v_mlm=0.0191 v_r=0.844 v_acc=1.00 v_s2c=0.770 [233s]
+[ 80/300] 3.3s lr=2.6e-04 mlm=0.0190 enh=0.0096 s2c=0.0321 r=0.854 s2c_r=0.752 acc=0.99 | v_mlm=0.0184 v_r=0.851 v_acc=1.00 v_s2c=0.770 [250s]
+[ 85/300] 4.3s lr=2.6e-04 mlm=0.0192 enh=0.0094 s2c=0.0316 r=0.853 s2c_r=0.752 acc=0.99 | v_mlm=0.0184 v_r=0.851 v_acc=1.00 v_s2c=0.770 [267s]
+[ 90/300] 3.6s lr=2.5e-04 mlm=0.0188 enh=0.0091 s2c=0.0312 r=0.857 s2c_r=0.751 acc=0.99 | v_mlm=0.0186 v_r=0.851 v_acc=1.00 v_s2c=0.771 [286s]
+[ 95/300] 3.4s lr=2.5e-04 mlm=0.0187 enh=0.0090 s2c=0.0316 r=0.856 s2c_r=0.751 acc=0.99 | v_mlm=0.0186 v_r=0.851 v_acc=1.00 v_s2c=0.771 [303s]
+[100/300] 3.3s lr=2.4e-04 mlm=0.0181 enh=0.0088 s2c=0.0315 r=0.859 s2c_r=0.752 acc=0.99 | v_mlm=0.0181 v_r=0.853 v_acc=1.00 v_s2c=0.771 [320s]
+[105/300] 3.2s lr=2.3e-04 mlm=0.0182 enh=0.0086 s2c=0.0311 r=0.861 s2c_r=0.753 acc=1.00 | v_mlm=0.0181 v_r=0.853 v_acc=1.00 v_s2c=0.771 [337s]
+[110/300] 3.2s lr=2.2e-04 mlm=0.0178 enh=0.0085 s2c=0.0309 r=0.862 s2c_r=0.754 acc=1.00 | v_mlm=0.0178 v_r=0.855 v_acc=1.00 v_s2c=0.772 [354s]
+[115/300] 3.1s lr=2.2e-04 mlm=0.0176 enh=0.0083 s2c=0.0315 r=0.865 s2c_r=0.751 acc=1.00 | v_mlm=0.0178 v_r=0.855 v_acc=1.00 v_s2c=0.772 [370s]
+[120/300] 3.2s lr=2.1e-04 mlm=0.0176 enh=0.0082 s2c=0.0314 r=0.864 s2c_r=0.759 acc=0.99 | v_mlm=0.0175 v_r=0.861 v_acc=1.00 v_s2c=0.771 [387s]
+[125/300] 3.0s lr=2.0e-04 mlm=0.0179 enh=0.0082 s2c=0.0319 r=0.863 s2c_r=0.752 acc=1.00 | v_mlm=0.0175 v_r=0.861 v_acc=1.00 v_s2c=0.771 [402s]
+[130/300] 3.0s lr=1.9e-04 mlm=0.0172 enh=0.0080 s2c=0.0310 r=0.868 s2c_r=0.757 acc=0.99 | v_mlm=0.0168 v_r=0.862 v_acc=1.00 v_s2c=0.772 [418s]
+[135/300] 3.0s lr=1.9e-04 mlm=0.0176 enh=0.0079 s2c=0.0313 r=0.865 s2c_r=0.753 acc=1.00 | v_mlm=0.0168 v_r=0.862 v_acc=1.00 v_s2c=0.772 [433s]
+[140/300] 3.0s lr=1.8e-04 mlm=0.0173 enh=0.0078 s2c=0.0306 r=0.866 s2c_r=0.757 acc=1.00 | v_mlm=0.0176 v_r=0.863 v_acc=1.00 v_s2c=0.773 [449s]
+[145/300] 3.0s lr=1.7e-04 mlm=0.0170 enh=0.0077 s2c=0.0313 r=0.868 s2c_r=0.757 acc=1.00 | v_mlm=0.0176 v_r=0.863 v_acc=1.00 v_s2c=0.773 [464s]
+[150/300] 2.9s lr=1.6e-04 mlm=0.0171 enh=0.0075 s2c=0.0312 r=0.870 s2c_r=0.757 acc=0.99 | v_mlm=0.0166 v_r=0.865 v_acc=1.00 v_s2c=0.775 [480s]
+[155/300] 2.8s lr=1.5e-04 mlm=0.0169 enh=0.0075 s2c=0.0300 r=0.869 s2c_r=0.766 acc=1.00 | v_mlm=0.0166 v_r=0.865 v_acc=1.00 v_s2c=0.775 [494s]
+[160/300] 2.8s lr=1.5e-04 mlm=0.0168 enh=0.0074 s2c=0.0297 r=0.871 s2c_r=0.770 acc=1.00 | v_mlm=0.0164 v_r=0.868 v_acc=1.00 v_s2c=0.786 [509s]
+[165/300] 2.9s lr=1.4e-04 mlm=0.0169 enh=0.0074 s2c=0.0292 r=0.872 s2c_r=0.772 acc=0.99 | v_mlm=0.0164 v_r=0.868 v_acc=1.00 v_s2c=0.786 [523s]
+[170/300] 2.8s lr=1.3e-04 mlm=0.0167 enh=0.0073 s2c=0.0280 r=0.873 s2c_r=0.782 acc=1.00 | v_mlm=0.0164 v_r=0.867 v_acc=1.00 v_s2c=0.796 [538s]
+[175/300] 2.9s lr=1.2e-04 mlm=0.0164 enh=0.0072 s2c=0.0272 r=0.874 s2c_r=0.788 acc=1.00 | v_mlm=0.0164 v_r=0.867 v_acc=1.00 v_s2c=0.796 [553s]
+[180/300] 2.9s lr=1.1e-04 mlm=0.0162 enh=0.0070 s2c=0.0268 r=0.874 s2c_r=0.793 acc=1.00 | v_mlm=0.0163 v_r=0.867 v_acc=1.00 v_s2c=0.809 [568s]
+[185/300] 2.9s lr=1.1e-04 mlm=0.0164 enh=0.0070 s2c=0.0267 r=0.874 s2c_r=0.793 acc=0.99 | v_mlm=0.0163 v_r=0.867 v_acc=1.00 v_s2c=0.809 [582s]
+[190/300] 2.9s lr=9.7e-05 mlm=0.0165 enh=0.0070 s2c=0.0268 r=0.871 s2c_r=0.794 acc=1.00 | v_mlm=0.0161 v_r=0.870 v_acc=1.00 v_s2c=0.808 [598s]
+[195/300] 3.2s lr=9.0e-05 mlm=0.0166 enh=0.0069 s2c=0.0265 r=0.874 s2c_r=0.794 acc=0.99 | v_mlm=0.0161 v_r=0.870 v_acc=1.00 v_s2c=0.808 [613s]
+[200/300] 2.8s lr=8.2e-05 mlm=0.0164 enh=0.0069 s2c=0.0264 r=0.875 s2c_r=0.796 acc=0.99 | v_mlm=0.0162 v_r=0.869 v_acc=1.00 v_s2c=0.813 [628s]
+[205/300] 2.8s lr=7.5e-05 mlm=0.0162 enh=0.0068 s2c=0.0265 r=0.876 s2c_r=0.793 acc=1.00 | v_mlm=0.0162 v_r=0.869 v_acc=1.00 v_s2c=0.813 [642s]
+[210/300] 2.8s lr=6.8e-05 mlm=0.0162 enh=0.0068 s2c=0.0263 r=0.876 s2c_r=0.795 acc=1.00 | v_mlm=0.0160 v_r=0.870 v_acc=1.00 v_s2c=0.815 [657s]
+[215/300] 2.9s lr=6.1e-05 mlm=0.0159 enh=0.0067 s2c=0.0262 r=0.876 s2c_r=0.794 acc=0.99 | v_mlm=0.0160 v_r=0.870 v_acc=1.00 v_s2c=0.815 [671s]
+[220/300] 3.1s lr=5.5e-05 mlm=0.0161 enh=0.0067 s2c=0.0260 r=0.876 s2c_r=0.796 acc=1.00 | v_mlm=0.0157 v_r=0.872 v_acc=1.00 v_s2c=0.815 [687s]
+[225/300] 2.8s lr=4.8e-05 mlm=0.0160 enh=0.0067 s2c=0.0261 r=0.877 s2c_r=0.798 acc=1.00 | v_mlm=0.0157 v_r=0.872 v_acc=1.00 v_s2c=0.815 [701s]
+[230/300] 2.8s lr=4.2e-05 mlm=0.0159 enh=0.0066 s2c=0.0259 r=0.878 s2c_r=0.797 acc=0.99 | v_mlm=0.0157 v_r=0.873 v_acc=1.00 v_s2c=0.816 [716s]
+[235/300] 2.8s lr=3.7e-05 mlm=0.0160 enh=0.0066 s2c=0.0259 r=0.878 s2c_r=0.800 acc=1.00 | v_mlm=0.0157 v_r=0.873 v_acc=1.00 v_s2c=0.816 [730s]
+[240/300] 2.8s lr=3.2e-05 mlm=0.0157 enh=0.0066 s2c=0.0257 r=0.880 s2c_r=0.798 acc=1.00 | v_mlm=0.0156 v_r=0.873 v_acc=1.00 v_s2c=0.817 [744s]
+[245/300] 2.8s lr=2.7e-05 mlm=0.0160 enh=0.0066 s2c=0.0260 r=0.879 s2c_r=0.798 acc=0.99 | v_mlm=0.0156 v_r=0.873 v_acc=1.00 v_s2c=0.817 [759s]
+[250/300] 2.8s lr=2.2e-05 mlm=0.0161 enh=0.0066 s2c=0.0260 r=0.875 s2c_r=0.795 acc=1.00 | v_mlm=0.0156 v_r=0.874 v_acc=1.00 v_s2c=0.817 [774s]
+[255/300] 2.8s lr=1.8e-05 mlm=0.0160 enh=0.0066 s2c=0.0255 r=0.877 s2c_r=0.800 acc=1.00 | v_mlm=0.0156 v_r=0.874 v_acc=1.00 v_s2c=0.817 [788s]
+[260/300] 2.8s lr=1.4e-05 mlm=0.0158 enh=0.0065 s2c=0.0258 r=0.878 s2c_r=0.797 acc=1.00 | v_mlm=0.0156 v_r=0.873 v_acc=1.00 v_s2c=0.817 [804s]
+[265/300] 2.8s lr=1.1e-05 mlm=0.0159 enh=0.0066 s2c=0.0259 r=0.879 s2c_r=0.800 acc=1.00 | v_mlm=0.0156 v_r=0.873 v_acc=1.00 v_s2c=0.817 [818s]
+[270/300] 2.8s lr=8.1e-06 mlm=0.0158 enh=0.0065 s2c=0.0256 r=0.879 s2c_r=0.801 acc=0.99 | v_mlm=0.0155 v_r=0.875 v_acc=1.00 v_s2c=0.818 [833s]
+[275/300] 2.8s lr=5.7e-06 mlm=0.0158 enh=0.0065 s2c=0.0257 r=0.879 s2c_r=0.799 acc=1.00 | v_mlm=0.0155 v_r=0.875 v_acc=1.00 v_s2c=0.818 [847s]
+[280/300] 2.9s lr=3.6e-06 mlm=0.0158 enh=0.0065 s2c=0.0257 r=0.877 s2c_r=0.799 acc=1.00 | v_mlm=0.0156 v_r=0.873 v_acc=1.00 v_s2c=0.818 [863s]
+[285/300] 2.8s lr=2.0e-06 mlm=0.0157 enh=0.0065 s2c=0.0256 r=0.878 s2c_r=0.798 acc=0.99 | v_mlm=0.0156 v_r=0.873 v_acc=1.00 v_s2c=0.818 [877s]
+[290/300] 2.8s lr=9.1e-07 mlm=0.0158 enh=0.0065 s2c=0.0255 r=0.878 s2c_r=0.801 acc=1.00 | v_mlm=0.0155 v_r=0.873 v_acc=1.00 v_s2c=0.818 [892s]
+[295/300] 2.8s lr=2.3e-07 mlm=0.0157 enh=0.0065 s2c=0.0258 r=0.879 s2c_r=0.797 acc=1.00 | v_mlm=0.0155 v_r=0.873 v_acc=1.00 v_s2c=0.818 [906s]
+[300/300] 2.8s lr=0.0e+00 mlm=0.0157 enh=0.0065 s2c=0.0252 r=0.879 s2c_r=0.802 acc=1.00 | v_mlm=0.0154 v_r=0.875 v_acc=1.00 v_s2c=0.818 [921s]
+
+Done. Best val MLM loss: 0.015429
+Saved to: /Users/rudhrajoshi/Desktop/experiments/hic_deeplearnig/tmp/hic_language_model/experiments/foundation_1770815851
+
+=== EVALUATION ===
+/Users/rudhrajoshi/Desktop/experiments/hic_deeplearnig/tmp/hic_language_model/.venv/lib/python3.9/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+Loaded model from /Users/rudhrajoshi/Desktop/experiments/hic_deeplearnig/tmp/hic_language_model/experiments/foundation_1770815851/best_model.pt
+  Loaded 84787 gene annotations from /Users/rudhrajoshi/Desktop/experiments/hic_deeplearnig/tmp/hic_language_model/data/hg38_genes.gtf
+Building training set:
+  chr22 @ 25kb ... compact=1248 bins, 4 cell lines, seq=yes, genes=yes
+  Total: 152 windows, 4 cell lines, seq=True, genes=True
+Building validation set:
+  chr22 @ 25kb ... compact=1248 bins, 4 cell lines, seq=yes, genes=yes
+  Total: 152 windows, 4 cell lines, seq=True, genes=True
+/Users/rudhrajoshi/Desktop/experiments/hic_deeplearnig/tmp/hic_language_model/.venv/lib/python3.9/site-packages/torch/utils/data/dataloader.py:684: UserWarning: 'pin_memory' argument is set as true but not supported on MPS now, then device pinned memory won't be used.
+  warnings.warn(warn_msg)
+
+--- Enhancement ---
+  Low-res baseline: Pearson=0.9704
+  Enhanced:         Pearson=0.9531
+
+--- MLM Evaluation ---
+  Masked: MSE=0.015386, r=0.8834
+  Full:   MSE=0.015227, r=0.8865
+/Users/rudhrajoshi/Desktop/experiments/hic_deeplearnig/tmp/hic_language_model/.venv/lib/python3.9/site-packages/sklearn/manifold/_t_sne.py:1164: FutureWarning: 'n_iter' was renamed to 'max_iter' in version 1.5 and will be removed in 1.7.
+  warnings.warn(
+/Users/rudhrajoshi/Desktop/experiments/hic_deeplearnig/tmp/hic_language_model/.venv/lib/python3.9/site-packages/sklearn/utils/extmath.py:335: RuntimeWarning: divide by zero encountered in matmul
+  Q, _ = normalizer(A @ Q)
+/Users/rudhrajoshi/Desktop/experiments/hic_deeplearnig/tmp/hic_language_model/.venv/lib/python3.9/site-packages/sklearn/utils/extmath.py:335: RuntimeWarning: overflow encountered in matmul
+  Q, _ = normalizer(A @ Q)
+/Users/rudhrajoshi/Desktop/experiments/hic_deeplearnig/tmp/hic_language_model/.venv/lib/python3.9/site-packages/sklearn/utils/extmath.py:335: RuntimeWarning: invalid value encountered in matmul
+  Q, _ = normalizer(A @ Q)
+/Users/rudhrajoshi/Desktop/experiments/hic_deeplearnig/tmp/hic_language_model/.venv/lib/python3.9/site-packages/sklearn/utils/extmath.py:336: RuntimeWarning: divide by zero encountered in matmul
+  Q, _ = normalizer(A.T @ Q)
+/Users/rudhrajoshi/Desktop/experiments/hic_deeplearnig/tmp/hic_language_model/.venv/lib/python3.9/site-packages/sklearn/utils/extmath.py:336: RuntimeWarning: overflow encountered in matmul
+  Q, _ = normalizer(A.T @ Q)
+/Users/rudhrajoshi/Desktop/experiments/hic_deeplearnig/tmp/hic_language_model/.venv/lib/python3.9/site-packages/sklearn/utils/extmath.py:336: RuntimeWarning: invalid value encountered in matmul
+  Q, _ = normalizer(A.T @ Q)
+/Users/rudhrajoshi/Desktop/experiments/hic_deeplearnig/tmp/hic_language_model/.venv/lib/python3.9/site-packages/sklearn/utils/extmath.py:340: RuntimeWarning: divide by zero encountered in matmul
+  Q, _ = qr_normalizer(A @ Q)
+/Users/rudhrajoshi/Desktop/experiments/hic_deeplearnig/tmp/hic_language_model/.venv/lib/python3.9/site-packages/sklearn/utils/extmath.py:340: RuntimeWarning: overflow encountered in matmul
+  Q, _ = qr_normalizer(A @ Q)
+/Users/rudhrajoshi/Desktop/experiments/hic_deeplearnig/tmp/hic_language_model/.venv/lib/python3.9/site-packages/sklearn/utils/extmath.py:340: RuntimeWarning: invalid value encountered in matmul
+  Q, _ = qr_normalizer(A @ Q)
+/Users/rudhrajoshi/Desktop/experiments/hic_deeplearnig/tmp/hic_language_model/.venv/lib/python3.9/site-packages/sklearn/utils/extmath.py:533: RuntimeWarning: divide by zero encountered in matmul
+  B = Q.T @ M
+/Users/rudhrajoshi/Desktop/experiments/hic_deeplearnig/tmp/hic_language_model/.venv/lib/python3.9/site-packages/sklearn/utils/extmath.py:533: RuntimeWarning: overflow encountered in matmul
+  B = Q.T @ M
+/Users/rudhrajoshi/Desktop/experiments/hic_deeplearnig/tmp/hic_language_model/.venv/lib/python3.9/site-packages/sklearn/utils/extmath.py:533: RuntimeWarning: invalid value encountered in matmul
+  B = Q.T @ M
+
+--- Seq→Contact ---
+  Pearson=0.8057, MSE=0.025206
+
+All plots saved to /Users/rudhrajoshi/Desktop/experiments/hic_deeplearnig/tmp/hic_language_model/experiments/foundation_1770815851/eval
+
+=== INFERENCE ===
+/Users/rudhrajoshi/Desktop/experiments/hic_deeplearnig/tmp/hic_language_model/.venv/lib/python3.9/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+Model loaded: 2,450,285 params
+
+Loading chr22 @ 25kb...
+  Genome loaded: 50,818,468 bp, tokenized 1248 bins
+  Gene features: (1248, 4)
+Loaded 152 windows across 4 cell lines
+
+--- Task 1: Contact Reconstruction ---
+  K562: Pearson=0.9352, MSE=0.011087
+  GM12878: Pearson=0.9251, MSE=0.015603
+  IMR90: Pearson=0.9307, MSE=0.016594
+
+--- Task 2: Contact Enhancement ---
+  K562: Low-res r=0.9488 -> Enhanced r=0.9607
+  GM12878: Low-res r=0.9681 -> Enhanced r=0.9642
+  IMR90: Low-res r=0.9757 -> Enhanced r=0.9627
+
+--- Task 3: Cell-line Classification ---
+  Classification accuracy: 20/20 = 100.00%
+
+--- Task 4: Latent Space Clustering ---
+  Latent shape: (152, 64)
+/Users/rudhrajoshi/Desktop/experiments/hic_deeplearnig/tmp/hic_language_model/.venv/lib/python3.9/site-packages/sklearn/manifold/_t_sne.py:1164: FutureWarning: 'n_iter' was renamed to 'max_iter' in version 1.5 and will be removed in 1.7.
+  warnings.warn(
+/Users/rudhrajoshi/Desktop/experiments/hic_deeplearnig/tmp/hic_language_model/.venv/lib/python3.9/site-packages/sklearn/utils/extmath.py:335: RuntimeWarning: divide by zero encountered in matmul
+  Q, _ = normalizer(A @ Q)
+/Users/rudhrajoshi/Desktop/experiments/hic_deeplearnig/tmp/hic_language_model/.venv/lib/python3.9/site-packages/sklearn/utils/extmath.py:335: RuntimeWarning: overflow encountered in matmul
+  Q, _ = normalizer(A @ Q)
+/Users/rudhrajoshi/Desktop/experiments/hic_deeplearnig/tmp/hic_language_model/.venv/lib/python3.9/site-packages/sklearn/utils/extmath.py:335: RuntimeWarning: invalid value encountered in matmul
+  Q, _ = normalizer(A @ Q)
+/Users/rudhrajoshi/Desktop/experiments/hic_deeplearnig/tmp/hic_language_model/.venv/lib/python3.9/site-packages/sklearn/utils/extmath.py:336: RuntimeWarning: divide by zero encountered in matmul
+  Q, _ = normalizer(A.T @ Q)
+/Users/rudhrajoshi/Desktop/experiments/hic_deeplearnig/tmp/hic_language_model/.venv/lib/python3.9/site-packages/sklearn/utils/extmath.py:336: RuntimeWarning: overflow encountered in matmul
+  Q, _ = normalizer(A.T @ Q)
+/Users/rudhrajoshi/Desktop/experiments/hic_deeplearnig/tmp/hic_language_model/.venv/lib/python3.9/site-packages/sklearn/utils/extmath.py:336: RuntimeWarning: invalid value encountered in matmul
+  Q, _ = normalizer(A.T @ Q)
+/Users/rudhrajoshi/Desktop/experiments/hic_deeplearnig/tmp/hic_language_model/.venv/lib/python3.9/site-packages/sklearn/utils/extmath.py:340: RuntimeWarning: divide by zero encountered in matmul
+  Q, _ = qr_normalizer(A @ Q)
+/Users/rudhrajoshi/Desktop/experiments/hic_deeplearnig/tmp/hic_language_model/.venv/lib/python3.9/site-packages/sklearn/utils/extmath.py:340: RuntimeWarning: overflow encountered in matmul
+  Q, _ = qr_normalizer(A @ Q)
+/Users/rudhrajoshi/Desktop/experiments/hic_deeplearnig/tmp/hic_language_model/.venv/lib/python3.9/site-packages/sklearn/utils/extmath.py:340: RuntimeWarning: invalid value encountered in matmul
+  Q, _ = qr_normalizer(A @ Q)
+/Users/rudhrajoshi/Desktop/experiments/hic_deeplearnig/tmp/hic_language_model/.venv/lib/python3.9/site-packages/sklearn/utils/extmath.py:533: RuntimeWarning: divide by zero encountered in matmul
+  B = Q.T @ M
+/Users/rudhrajoshi/Desktop/experiments/hic_deeplearnig/tmp/hic_language_model/.venv/lib/python3.9/site-packages/sklearn/utils/extmath.py:533: RuntimeWarning: overflow encountered in matmul
+  B = Q.T @ M
+/Users/rudhrajoshi/Desktop/experiments/hic_deeplearnig/tmp/hic_language_model/.venv/lib/python3.9/site-packages/sklearn/utils/extmath.py:533: RuntimeWarning: invalid value encountered in matmul
+  B = Q.T @ M
+
+--- Task 5: Sequence → Contact Prediction ---
+  K562: Pearson=0.9436, MSE=0.020776
+    DNA input (bin 0): ...CACGGTCGGTGCAGTAGTCGGTTACTATGTCAGAG......
+    Region: chr22:10,700,000-19,300,000 (8.60 Mb)
+    Raw DNA: CACGGTGATGACCTGTACGCTGTGCCACACAGAAATCAGGCGTTTTCTGTGTTCCCAGTT...AGCCTCATTTCTATCTGGTT
+  GM12878: Pearson=0.9364, MSE=0.014137
+    DNA input (bin 0): ...CACGGTCGGTGCAGTAGTCGGTTACTATGTCAGAG......
+    Region: chr22:10,700,000-19,300,000 (8.60 Mb)
+    Raw DNA: CACGGTGATGACCTGTACGCTGTGCCACACAGAAATCAGGCGTTTTCTGTGTTCCCAGTT...AGCCTCATTTCTATCTGGTT
+  IMR90: Pearson=0.9369, MSE=0.016023
+    DNA input (bin 0): ...CACGGTCGGTGCAGTAGTCGGTTACTATGTCAGAG......
+    Region: chr22:10,700,000-19,300,000 (8.60 Mb)
+    Raw DNA: CACGGTGATGACCTGTACGCTGTGCCACACAGAAATCAGGCGTTTTCTGTGTTCCCAGTT...AGCCTCATTTCTATCTGGTT
+
+All inference results saved to /Users/rudhrajoshi/Desktop/experiments/hic_deeplearnig/tmp/hic_language_model/experiments/foundation_1770815851/inference
+
+=== ALL DONE ===
